@@ -1,28 +1,33 @@
-const express = require('express');
+const express = require("express");
+const http = require("http");
+const { Server } = require("socket.io");
+const path = require("path");
 
 const app = express();
 
-const http = require('http');
-const expressServer= http.createServer(app).listen(app)
+// Create HTTP server
+const server = http.createServer(app);
 
-const {Server} =require('socket.io');
+// Create Socket.IO server
+const io = new Server(server);
 
-const io = require(expressServer);
+// Serve index.html
+app.get("/", (req, res) => {
+    res.sendFile(path.join(__dirname, "index.html"));
+});
 
-io.on('connection', function(socket) {
-    console.log('Client connected');
-    socket.on('disconnect', function(){
-        console.log('Client disconnected');
-    })
-})
+// Socket.IO connection
+io.on("connection", (socket) => {
+    console.log("🟢 Client connected:", socket.id);
 
-app.get('/',function (req,res){
-    res.sendFile(__dirname)
-})
+    socket.on("disconnect", () => {
+        console.log("🔴 Client disconnected:", socket.id);
+    });
+});
 
+// Start server
+const PORT = 3000;
 
-expressServer.listen(3000,function (){
-    console.log('Express server started');
-})
-
-
+server.listen(PORT, () => {
+    console.log(`🚀 Server running at http://localhost:${PORT}`);
+});
