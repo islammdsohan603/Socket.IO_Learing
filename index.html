@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -9,41 +10,56 @@
 
 <body>
 
-<h1>My First Socket.IO Project 🚀</h1>
+    <h1>My First Socket.IO Project 🚀</h1>
 
-<p id="status">Connecting...</p>
+    <p id="status">Connecting...</p>
 
-
-<!-- Socket.IO Client -->
-<script src="/socket.io/socket.io.js"></script>
-
-<script>
-
-    const socket = io();
+    <p id="message"></p>
 
 
-    // Connected
-    socket.on("connect", () => {
+    <!-- Socket.IO Client -->
+    <script src="/socket.io/socket.io.js"></script>
 
-        console.log("Connected:", socket.id);
+    <script>
 
-        document.getElementById("status").innerText =
-            "🟢 Connected to Socket.IO Server";
-
-    });
+        // Connect to Socket.IO Server
+        const socket = io();
 
 
-    // Disconnected
-    socket.on("disconnect", () => {
+        // Client Connected
+        socket.on("connect", () => {
 
-        console.log("Disconnected");
+            console.log("Connected:", socket.id);
 
-        document.getElementById("status").innerText =
-            "🔴 Disconnected from Server";
+            document.getElementById("status").innerText =
+                "🟢 Connected to Socket.IO Server";
 
-    });
+        });
 
-</script>
+
+        // Receive Message from Server
+        socket.on("message", (data) => {
+
+            console.log("Message from server:", data);
+
+            document.getElementById("message").innerText =
+                "📩 Server Time: " + data;
+
+        });
+
+
+        // Client Disconnected
+        socket.on("disconnect", () => {
+
+            console.log("Disconnected");
+
+            document.getElementById("status").innerText =
+                "🔴 Disconnected from Server";
+
+        });
+
+    </script>
 
 </body>
+
 </html>
