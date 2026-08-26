@@ -22,9 +22,9 @@ io.on("connection", (socket) => {
 
     // Send current time every 2 seconds
     const interval = setInterval(() => {
-        const currentTime = new Date().toLocaleTimeString();
-
-        socket.send(currentTime);
+        let d= new Date();
+        let t  =d.getTime();
+        socket.emit("MyEvent",t)
     }, 1000);
 
     // Disconnect
