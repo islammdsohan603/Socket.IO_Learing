@@ -14,6 +14,16 @@
 
     <p id="status">Connecting...</p>
 
+    <input
+        type="text"
+        id="name"
+        placeholder="Enter your message"
+    >
+
+    <button onclick="sendMessage()">
+        Send
+    </button>
+
     <p id="message"></p>
 
 
@@ -26,29 +36,41 @@
         const socket = io();
 
 
-        // Client Connected
+        // Connected
         socket.on("connect", () => {
 
             console.log("Connected:", socket.id);
 
             document.getElementById("status").innerText =
-                "🟢 Connected to Socket.IO Server";
+                "🟢 Connected to Server";
 
         });
 
 
-        // Receive Message from Server
-        socket.on("MyEvent", (data) => {
+        // Send message to server
+        function sendMessage() {
 
-            console.log("Message from server:", data);
+            const input = document.getElementById("name");
 
+            const message = input.value.trim();
+
+            if (message === "") {
+                return;
+            }
+
+            // Send message to server
+            socket.send(message);
+
+            // Show message on browser
             document.getElementById("message").innerText =
-                "📩 Server Time: " + data;
+                "📤 You sent: " + message;
 
-        });
+            // Clear input
+            input.value = "";
+        }
 
 
-        // Client Disconnected
+        // Disconnected
         socket.on("disconnect", () => {
 
             console.log("Disconnected");

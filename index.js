@@ -18,21 +18,16 @@ app.get("/", (req, res) => {
 
 // Socket.IO Connection
 io.on("connection", (socket) => {
-    console.log("🟢 Client connected:", socket.id);
+    console.log("🟢 New User Connected:", socket.id);
 
-    // Send current time every 2 seconds
-    const interval = setInterval(() => {
-        let d= new Date();
-        let t  =d.getTime();
-        socket.emit("MyEvent",t)
-    }, 1000);
+    // Receive message from client
+    socket.on("message", (msg) => {
+        console.log("📩 Message from client:", msg);
+    });
 
-    // Disconnect
+    // User disconnected
     socket.on("disconnect", () => {
-        console.log("🔴 Client disconnected:", socket.id);
-
-        // Clear interval when client disconnects
-        clearInterval(interval);
+        console.log("🔴 User Disconnected:", socket.id);
     });
 });
 
